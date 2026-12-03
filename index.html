@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro Console Surround Sound Tests</title>
+<meta name="description" content="Homebrew surround sound test ROMs for SNES, N64, PlayStation and PlayStation 2: check Dolby Surround and Pro Logic II decoding in emulators or with a receiver.">
+<meta property="og:title" content="Retro Console Surround Sound Tests">
+<meta property="og:description" content="Homebrew surround test ROMs for SNES, N64, PS1 and PS2.">
+<meta property="og:image" content="https://immaculatevibes2025.github.io/retro-console-surround-tests/img/hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0a1a; --bg2:#141029; --panel:#1a1534; --line:#2c2552;
+  --text:#e9e6f5; --muted:#a69fc6; --dim:#6f6896;
+  --purple:#7c5cdc; --red:#e84848; --green:#3cbe6e; --blue:#4678f0; --yellow:#fac832; --cyan:#46d2e6;
+  --pixel:"Press Start 2P", monospace; --label:"Silkscreen", monospace;
+  --body:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::after{ /* faint CRT scanlines over everything */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.14) 2px 3px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#0e0a24;border-bottom:4px solid #000}
+.hero img.scene{width:100%;height:auto;image-rendering:pixelated;min-height:200px;object-fit:cover;object-position:center}
+.hero .title{padding:34px 20px 22px;text-align:center;background:#0e0a24}
+.hero h1{font:clamp(17px,3.4vw,38px)/1.45 var(--pixel);margin:0;color:#fff;
+  text-shadow:4px 4px 0 #2a1a5e,0 0 18px rgba(124,92,220,.55)}
+.hero h1 span{display:block;font-size:.55em;margin-top:.7em;color:var(--yellow);text-shadow:3px 3px 0 #3a2a00}
+.stripe{display:flex;height:8px}
+.stripe i{flex:1}
+.stripe i:nth-child(1){background:var(--purple)}.stripe i:nth-child(2){background:var(--red)}
+.stripe i:nth-child(3){background:var(--green)}.stripe i:nth-child(4){background:var(--blue)}
+.stripe i:nth-child(5){background:var(--yellow)}.stripe i:nth-child(6){background:var(--cyan)}
+
+/* ---------- console select ---------- */
+.select{padding-top:40px;padding-bottom:10px}
+.select h2,.section-h{font:14px/1.4 var(--pixel);letter-spacing:.04em;color:var(--muted);margin:0 0 18px;text-transform:uppercase}
+.carts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cart{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--panel);border:3px solid #000;
+  box-shadow:4px 4px 0 #000, inset 0 0 0 2px var(--line);color:var(--text);text-decoration:none;transition:transform .08s}
+.cart:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000, inset 0 0 0 2px var(--line)}
+.cart:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000, inset 0 0 0 2px var(--line)}
+.cart img{width:48px;height:48px;image-rendering:pixelated;flex:none}
+.cart b{display:block;font:12px/1.5 var(--pixel)}
+.cart small{display:block;color:var(--muted);font:12px/1.4 var(--label)}
+
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:34px 0 10px;align-items:start}
+.intro p{margin:0 0 12px;color:var(--text)}
+.intro p.lede{font-size:18px}
+.matrix{background:var(--panel);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 18px}
+.matrix h3{font:11px/1.4 var(--pixel);margin:0 0 12px;color:var(--yellow)}
+.matrix table{width:100%;border-collapse:collapse;font:14px/1.5 var(--mono)}
+.matrix td{padding:5px 4px;border-top:1px solid var(--line)}
+.matrix td:first-child{font-family:var(--label);color:var(--muted)}
+.matrix .note{color:var(--dim);font-size:13px;margin:10px 0 0}
+
+/* ---------- console sections ---------- */
+.console{padding:56px 0;border-top:4px solid #000;position:relative;overflow:hidden}
+.console>.wrap{position:relative;z-index:1}
+.console::before{z-index:0}
+.console .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+.console.flip .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.console.flip .shot{order:2}
+.tag{display:inline-block;font:11px/1 var(--pixel);padding:8px 10px;border:3px solid #000;box-shadow:3px 3px 0 #000;margin-bottom:16px}
+.console h2{font:clamp(16px,2.4vw,24px)/1.4 var(--pixel);margin:0 0 14px}
+.console p{margin:0 0 14px}
+.console ul{margin:0 0 18px;padding-left:20px}
+.console li{margin:4px 0}
+.console h3{font:11px/1.4 var(--pixel);margin:22px 0 10px;text-transform:uppercase}
+
+/* CRT frame for screenshots */
+.crt{background:#1d1b22;border:3px solid #000;border-radius:18px;padding:18px;box-shadow:6px 6px 0 #000, inset 0 0 0 3px #2e2b36}
+.crt .glass{position:relative;border-radius:10px;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+.crt .glass img{width:100%}
+.crt .glass::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px),
+             radial-gradient(ellipse at center,rgba(255,255,255,.06) 0,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%)}
+.crt .knobs{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:10px/1 var(--label);color:#8a8794}
+.crt .knobs i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2c2934;border:2px solid #000;margin-left:6px}
+.crt .knobs .led{background:var(--green);box-shadow:0 0 6px var(--green)}
+.pixelated img{image-rendering:pixelated}
+.caption{font:13px/1.4 var(--label);color:var(--muted);margin-top:12px;text-align:center}
+
+.console .controls{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px;padding:0;list-style:none}
+.controls li{display:flex;align-items:center;gap:8px;margin:0}
+.btn{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;border:2px solid #000;font:12px/1 var(--pixel);color:#fff;box-shadow:2px 2px 0 #000}
+.btn.pad{border-radius:4px;background:#3a3746}
+.btn.wide{border-radius:6px;font-size:9px}
+
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.dl a.get{display:inline-flex;align-items:center;gap:10px;font:12px/1 var(--pixel);text-decoration:none;color:#000;padding:14px 18px;border:3px solid #000;box-shadow:4px 4px 0 #000;transition:transform .08s}
+.dl a.get:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.dl a.get:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.dl small{font:12px/1.4 var(--label);color:var(--muted)}
+audio{width:100%;max-width:420px;margin-top:6px}
+.preview{margin-top:18px}
+.preview span{display:block;font:12px/1.4 var(--label);color:var(--muted)}
+
+/* per-console themes */
+.snes{background:linear-gradient(180deg,#1b1630 0%,#161227 100%)}
+.snes::before{content:"";position:absolute;left:-70px;bottom:-70px;width:300px;height:300px;opacity:.10;
+  background:radial-gradient(circle at 30% 30%,var(--purple) 0 18%,transparent 19%),
+             radial-gradient(circle at 70% 30%,#b8a6f0 0 18%,transparent 19%),
+             radial-gradient(circle at 30% 70%,#b8a6f0 0 18%,transparent 19%),
+             radial-gradient(circle at 70% 70%,var(--purple) 0 18%,transparent 19%)}
+.snes .tag{background:#cfccd8;color:#2d2350}
+.snes h2,.snes h3{color:#c9b8ff}
+.snes .get{background:#b8a6f0}
+.n64{background:linear-gradient(180deg,#0f1328 0%,#0b0e1f 100%)}
+.n64::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--red) 0 25%,var(--green) 25% 50%,var(--blue) 50% 75%,var(--yellow) 75%)}
+.n64 .tag{background:var(--yellow);color:#2a1d00}
+.n64 h2{color:#fff}.n64 h3{color:var(--yellow)}
+.n64 .get{background:var(--green)}
+.ps1{background:linear-gradient(180deg,#17171c 0%,#111115 100%)}
+.ps1::before{content:"\25B3  \25CB  \2715  \25A1";position:absolute;right:22px;top:26px;font:48px/1 var(--body);letter-spacing:8px;color:#fff;opacity:.06;white-space:nowrap}
+.ps1 .tag{background:#c8c8cc;color:#1b1b20}
+.ps1 h2{color:#f2f2f4}.ps1 h3{color:#8fb4ff}
+.ps1 .get{background:#c8c8cc}
+.ps2{background:linear-gradient(180deg,#0b1120 0%,#080d18 100%)}
+.ps2::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 85% 0%,rgba(52,120,255,.22) 0,rgba(0,0,0,0) 55%)}
+.ps2 .tag{background:#2f6bff;color:#fff}
+.ps2 h2{color:#fff}.ps2 h3{color:#5ec8ff}
+.ps2 .get{background:#5ec8ff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+
+/* ---------- footer ---------- */
+.need{padding:52px 0;border-top:4px solid #000;background:var(--bg2)}
+.need .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.need .card{background:var(--panel);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 18px}
+.need .card h3{font:11px/1.5 var(--pixel);margin:0 0 10px;color:var(--cyan)}
+.need .card p{margin:0;color:var(--text);font-size:15px}
+footer{padding:28px 0 40px;border-top:4px solid #000;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{font:10px/1.6 var(--pixel);color:var(--muted)}
+
+@media (max-width:860px){
+  .carts{grid-template-columns:1fr 1fr}
+  .intro,.console .grid,.console.flip .grid,.need .cards{grid-template-columns:1fr}
+  .console.flip .shot{order:0}
+  .hero .title{padding-top:16px}
+}
+@media (max-width:480px){
+  .carts{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cart,.dl a.get{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="title">
+    <h1>Retro Console<br>Surround Sound Tests<span>SNES &middot; N64 &middot; PS1 &middot; PS2</span></h1>
+  </div>
+  <img class="scene" src="img/hero.png" alt="Pixel art of a CRT television on a grid floor, surrounded by five speakers and a subwoofer sending sound waves toward a listener on a couch" width="1600" height="600">
+</header>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+<section class="wrap select" aria-labelledby="sel-h">
+  <h2 id="sel-h">Select your console</h2>
+  <nav class="carts">
+    <a class="cart" href="#snes"><img src="img/icon-snes.png" alt="" width="96" height="96"><span><b>SNES</b><small>Dolby Surround</small></span></a>
+    <a class="cart" href="#n64"><img src="img/icon-n64.png" alt="" width="96" height="96"><span><b>N64</b><small>Dolby Surround</small></span></a>
+    <a class="cart" href="#ps1"><img src="img/icon-ps1.png" alt="" width="96" height="96"><span><b>PS1</b><small>Dolby Surround</small></span></a>
+    <a class="cart" href="#ps2"><img src="img/icon-ps2.png" alt="" width="96" height="96"><span><b>PS2</b><small>Pro Logic II &middot; DTS &middot; DD</small></span></a>
+  </nav>
+
+  <div class="intro">
+    <div>
+      <p class="lede">Homebrew test programs that play sounds encoded the way games of each console did it, so you can check that a decoder puts every sound in the right speaker.</p>
+      <p>Many SNES, N64, PlayStation and PlayStation 2 games carry surround sound hidden inside an ordinary stereo signal. A Dolby Surround or Pro Logic decoder, in a receiver or in an emulator, pulls it back out into centre and surround speakers. These tests announce each channel, light it up on screen, and play sound there, so you can hear straight away whether your setup decodes correctly.</p>
+      <p>Each download has the ROM or disc image, its full source, and notes on which emulators to use.</p>
+    </div>
+    <aside class="matrix" aria-labelledby="mx-h">
+      <h3 id="mx-h">How the matrix works</h3>
+      <table>
+        <tr><td>LEFT</td><td>Left only</td></tr>
+        <tr><td>CENTER</td><td>Same sound in L and R (L + R)</td></tr>
+        <tr><td>RIGHT</td><td>Right only</td></tr>
+        <tr><td>SURROUND</td><td>L and an inverted copy in R (L &minus; R)</td></tr>
+      </table>
+      <p class="note">Consoles had no surround output, so games used this trick: the decoder finds the sum and the difference of the two channels. On SNES, N64 and PS1 the inversion is a negative voice volume in the sound chip.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= SNES ======================= -->
+<section class="console snes" id="snes" aria-labelledby="snes-h">
+ <div class="wrap grid">
+  <div class="shot">
+    <div class="crt pixelated">
+      <div class="glass"><img src="img/shot-snes.png" alt="SNES test screen: a room diagram with the side speakers lit for the Surround test, and a legend of D-pad and A and B button controls" width="768" height="672"></div>
+      <div class="knobs"><span>CH 3</span><span><i class="led"></i><i></i><i></i></span></div>
+    </div>
+    <p class="caption">Surround test: both side speakers light up</p>
+  </div>
+  <div>
+    <span class="tag">SUPER NINTENDO</span>
+    <h2 id="snes-h">Dolby Surround Test</h2>
+    <p>A 128 KB homebrew ROM written in 65816 assembly with its own SPC700 sound driver. A voice announces each channel, then the Surround test plays a helicopter that should come only from the rear speakers.</p>
+    <h3>Tests</h3>
+    <ul>
+      <li>"Left channel", "Center channel", "Right channel"</li>
+      <li>"Surround channel", then four seconds of helicopter</li>
+      <li>Auto-cycle through all four</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul class="controls">
+      <li><span class="btn pad">&larr;</span> Left</li>
+      <li><span class="btn pad">&uarr;</span> Center</li>
+      <li><span class="btn pad">&rarr;</span> Right</li>
+      <li><span class="btn pad">&darr;</span> Surround</li>
+      <li><span class="btn" style="background:#d8403c">A</span> Auto-cycle</li>
+      <li><span class="btn" style="background:#e8b828;color:#2a1d00">B</span> Stop</li>
+    </ul>
+    <h3>Runs on</h3>
+    <p>Snes9x, bsnes and other SNES emulators, or real hardware from a flash cart, into a receiver with Dolby Surround or Pro Logic.</p>
+    <div class="preview"><span>Preview: the auto-cycle as the console outputs it (stereo, encoded)</span>
+      <audio controls preload="none" src="audio/snes-preview.mp3"></audio></div>
+    <div class="dl">
+      <a class="get" href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/snes-v1.3/snes-dolby-surround-test-v1.3.zip">&#9660; Download v1.3</a>
+      <small>.sfc ROM + source &middot; 1.2 MB &middot; <a href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/tag/snes-v1.3">release notes</a></small>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= N64 ======================= -->
+<section class="console n64 flip" id="n64" aria-labelledby="n64-h">
+ <div class="wrap grid">
+  <div class="shot">
+    <div class="crt">
+      <div class="glass"><img src="img/shot-n64.png" alt="N64 test screen: a starry sky over a grid floor, a room panel with speakers and a controller in the middle, and a legend of controls" width="640" height="474"></div>
+      <div class="knobs"><span>CH 3</span><span><i class="led"></i><i></i><i></i></span></div>
+    </div>
+    <p class="caption">Surround test with the rear speakers lit</p>
+  </div>
+  <div>
+    <span class="tag">NINTENDO 64</span>
+    <h2 id="n64-h">Dolby Surround Test</h2>
+    <p>Homebrew built in C with libdragon, using the same voices and helicopter as the SNES test, at 32 kHz, with N64-style art. It was checked in Mupen64Plus-Next: centre measures fully in phase, surround fully inverted.</p>
+    <h3>Tests</h3>
+    <ul>
+      <li>Left, Center and Right announcements</li>
+      <li>Surround announcement, then the helicopter loop</li>
+      <li>Auto-cycle through all four</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul class="controls">
+      <li><span class="btn pad">&larr;</span> Left</li>
+      <li><span class="btn pad">&uarr;</span> Center</li>
+      <li><span class="btn pad">&rarr;</span> Right</li>
+      <li><span class="btn pad">&darr;</span> Surround</li>
+      <li><span class="btn" style="background:#3a64d8">A</span> Auto-cycle</li>
+      <li><span class="btn" style="background:#2c9e58">B</span> Stop</li>
+    </ul>
+    <h3>Runs on</h3>
+    <p>ParaLLEl N64, Mupen64Plus-Next and ares, or real hardware from a flash cart. The download includes a small libdragon fix, which this ROM is built with, that stops Mupen64Plus-based emulators crashing when audio starts.</p>
+    <div class="preview"><span>Preview: the four tests as the console outputs them</span>
+      <audio controls preload="none" src="audio/n64-preview.mp3"></audio></div>
+    <div class="dl">
+      <a class="get" href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/n64-v1.5/n64-dolby-surround-test-v1.5.zip">&#9660; Download v1.5</a>
+      <small>.z64 ROM + source &middot; 1.6 MB &middot; <a href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/tag/n64-v1.5">release notes</a></small>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= PS1 ======================= -->
+<section class="console ps1" id="ps1" aria-labelledby="ps1-h">
+ <div class="wrap grid">
+  <div class="shot">
+    <div class="crt">
+      <div class="glass"><img src="img/shot-ps1.png" alt="PlayStation test screen: dark background with faint button symbols, a grey room panel with speakers around a controller, and a legend of controls" width="640" height="480"></div>
+      <div class="knobs"><span>CH 3</span><span><i class="led"></i><i></i><i></i></span></div>
+    </div>
+    <p class="caption">Surround test: the side speakers glow blue</p>
+  </div>
+  <div>
+    <span class="tag">PLAYSTATION</span>
+    <h2 id="ps1-h">Dolby Surround Test</h2>
+    <p>Homebrew built with PSn00bSDK. The PlayStation's sound chip (the SPU) takes a signed volume per voice, and a negative right volume is how PS1 games put sound behind you. This test uses exactly that.</p>
+    <h3>Tests</h3>
+    <ul>
+      <li>Left, Center and Right announcements</li>
+      <li>Surround announcement, then the helicopter loop</li>
+      <li>Auto-cycle through all four</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul class="controls">
+      <li><span class="btn pad">&larr;</span> Left</li>
+      <li><span class="btn pad">&uarr;</span> Center</li>
+      <li><span class="btn pad">&rarr;</span> Right</li>
+      <li><span class="btn pad">&darr;</span> Surround</li>
+      <li><span class="btn" style="background:#3c4f8c">&#10005;</span> Auto-cycle</li>
+      <li><span class="btn" style="background:#8c3c48">&#9675;</span> Stop</li>
+    </ul>
+    <h3>Runs on</h3>
+    <p>Beetle PSX, SwanStation or DuckStation with a US BIOS; load the <code>.cue</code>, or <code>SURROUND.EXE</code> directly. Stock PCSX ReARMed plays negative SPU volumes as positive, so surround ends up in the centre; a fix for that is included.</p>
+    <div class="preview"><span>Preview: the four tests as the console outputs them</span>
+      <audio controls preload="none" src="audio/ps1-preview.mp3"></audio></div>
+    <div class="dl">
+      <a class="get" href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/ps1-v1.1/ps1-dolby-surround-test-v1.1.zip">&#9660; Download v1.1</a>
+      <small>CD image + EXE + source &middot; 1.4 MB &middot; <a href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/tag/ps1-v1.1">release notes</a></small>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= PS2 ======================= -->
+<section class="console ps2 flip" id="ps2" aria-labelledby="ps2-h">
+ <div class="wrap grid">
+  <div class="shot">
+    <div class="crt">
+      <div class="glass"><img src="img/shot-ps2.png" alt="PS2 test screen: a room diagram with the listener in the middle and speakers around them, a numbered test list, and Expected and Encoded as panels" width="1200" height="651"></div>
+      <div class="knobs"><span>CH 3</span><span><i class="led"></i><i></i><i></i></span></div>
+    </div>
+    <p class="caption">Front Left test: Lt +1.000, Rt +0.000</p>
+  </div>
+  <div>
+    <span class="tag">PLAYSTATION 2</span>
+    <h2 id="ps2-h">Pro Logic II Surround Test</h2>
+    <p>Homebrew built with the open-source PS2 SDK. It checks Dolby Pro Logic II, DTS and Dolby Digital decoding in PCSX2, or on a real PS2 with a receiver. Each test starts with a spoken label, then plays noise bursts, while the room diagram lights the speakers you should hear. Under the list, "Expected" says what to listen for and "Encoded as" shows the signal sent.</p>
+    <h3>Pro Logic II (stereo decoded to 5.1)</h3>
+    <ul class="cols">
+      <li>Each speaker on its own</li><li>Both surrounds</li>
+      <li>In-between positions</li><li>Game-style surround mixes</li>
+      <li>Circle sweep, normal and fast</li><li>40 Hz subwoofer</li>
+      <li>Ambience</li><li>Dialogue with surround</li>
+      <li>Quiet surround levels</li><li>Interpolation (stereo)</li>
+    </ul>
+    <h3>DTS 5.1 &amp; Dolby Digital 5.1</h3>
+    <p>Real DTS and Dolby Digital audio sent the way PS2 games send it to a receiver, through a custom PS2 sound module: each speaker, the subwoofer, and dialogue with surround left or right, plus a Dolby Digital EX back-surround test.</p>
+    <h3>Accuracy</h3>
+    <ul>
+      <li>Sync tests for Pro Logic II and Dolby Digital: a beep plus a screen flash, to check lip-sync</li>
+      <li>Level match switching between Pro Logic II, Dolby Digital and DTS: all three should be equally loud</li>
+      <li>10-minute Dolby Digital long run, to listen for clicks or dropouts</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul class="controls">
+      <li><span class="btn" style="background:#3c4f8c">&#10005;</span> Play</li>
+      <li><span class="btn" style="background:#8c3c48">&#9675;</span> Stop</li>
+      <li><span class="btn wide" style="background:#3a3746">START</span> Auto-cycle</li>
+      <li><span class="btn pad">&#10021;</span> Select</li>
+    </ul>
+    <h3>Runs on</h3>
+    <p>PCSX2 (System &rarr; Start File&hellip; &rarr; <code>surround-test.elf</code>) or a real PS2 through uLaunchELF. It was made to check a PCSX2 build with a Pro Logic II decoder, DTS and Dolby Digital decoding, and format pop-ups: expect "DTS 5.1" or "Dolby Digital 5.1" during those tests and "Pro Logic II" otherwise.</p>
+    <div class="dl">
+      <a class="get" href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/ps2-v1.0/ps2-pro-logic-ii-surround-test.zip">&#9660; Download v1.0</a>
+      <small>ELF + README &middot; 11.8 MB &middot; <a href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/tag/ps2-v1.0">release notes</a></small>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="need" aria-labelledby="need-h">
+  <div class="wrap">
+    <h2 class="section-h" id="need-h">What you need</h2>
+    <div class="cards">
+      <div class="card"><h3>5.1 speakers</h3><p>Front left, centre, front right and two surrounds. A subwoofer for the PS2 LFE and 40 Hz tests.</p></div>
+      <div class="card"><h3>A decoder</h3><p>A receiver with Dolby Surround, Pro Logic or Pro Logic II (and DTS / Dolby Digital for those PS2 tests), or an emulator build with its own decoder.</p></div>
+      <div class="card"><h3>What to listen for</h3><p>Each sound only from the speakers lit on screen. Passive decoders leak a little into neighbouring speakers; Pro Logic steering keeps them cleaner.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>RETRO CONSOLE SURROUND SOUND TESTS</b><br>Homebrew test software. Not affiliated with or endorsed by Dolby, DTS, Nintendo or Sony; their names and trademarks belong to their owners.</span>
+    <span><a href="https://github.com/immaculatevibes2025/retro-console-surround-tests">Source on GitHub</a> &middot; <a href="https://github.com/immaculatevibes2025/retro-console-surround-tests/releases">All releases</a></span>
+  </div>
+</footer>
+</body>
+</html>
