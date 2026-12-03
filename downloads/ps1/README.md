@@ -1,6 +1,6 @@
-# PS1 Dolby Surround Test v1.1
+# PS1 Dolby Surround Test v1.0
 
-**Download:** [ps1-dolby-surround-test-v1.1.zip](ps1-dolby-surround-test-v1.1.zip)
+**Download:** [ps1-dolby-surround-test-v1.0.zip](ps1-dolby-surround-test-v1.0.zip)
 
 Dolby Surround test disc for the PlayStation, built with PSn00bSDK.
 

@@ -10,10 +10,10 @@ Each console's test has its own download folder (`downloads/snes`, `downloads/n6
 
 | Console | Test | Download | Runs on |
 |---|---|---|---|
-| SNES | Dolby Surround Test v1.3 | [snes-dolby-surround-test-v1.3.zip](downloads/snes/snes-dolby-surround-test-v1.3.zip) | Snes9x, bsnes, flash cart |
-| N64 | Dolby Surround Test v1.5 | [n64-dolby-surround-test-v1.5.zip](downloads/n64/n64-dolby-surround-test-v1.5.zip) | ParaLLEl N64, Mupen64Plus-Next, ares, flash cart |
-| PS1 | Dolby Surround Test v1.1 | [ps1-dolby-surround-test-v1.1.zip](downloads/ps1/ps1-dolby-surround-test-v1.1.zip) | Beetle PSX, SwanStation, DuckStation (US BIOS) |
-| PS2 | Pro Logic II Surround Test | [ps2-pro-logic-ii-surround-test.zip](downloads/ps2/ps2-pro-logic-ii-surround-test.zip) | PCSX2, real PS2 via uLaunchELF |
+| SNES | Dolby Surround Test v1.0 | [snes-dolby-surround-test-v1.0.zip](downloads/snes/snes-dolby-surround-test-v1.0.zip) | Snes9x, bsnes, flash cart |
+| N64 | Dolby Surround Test v1.0 | [n64-dolby-surround-test-v1.0.zip](downloads/n64/n64-dolby-surround-test-v1.0.zip) | ParaLLEl N64, Mupen64Plus-Next, ares, flash cart |
+| PS1 | Dolby Surround Test v1.0 | [ps1-dolby-surround-test-v1.0.zip](downloads/ps1/ps1-dolby-surround-test-v1.0.zip) | Beetle PSX, SwanStation, DuckStation (US BIOS) |
+| PS2 | Surround Sound Test | [ps2-surround-sound-test-v1.0.zip](downloads/ps2/ps2-surround-sound-test-v1.0.zip) | PCSX2, real PS2 via uLaunchELF |
 
 ## How the matrix works
 

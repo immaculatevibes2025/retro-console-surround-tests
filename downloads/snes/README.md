@@ -1,6 +1,6 @@
-# SNES Dolby Surround Test v1.3
+# SNES Dolby Surround Test v1.0
 
-**Download:** [snes-dolby-surround-test-v1.3.zip](snes-dolby-surround-test-v1.3.zip)
+**Download:** [snes-dolby-surround-test-v1.0.zip](snes-dolby-surround-test-v1.0.zip)
 
 Dolby Surround test ROM for the Super Nintendo.
 

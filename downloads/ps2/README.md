@@ -1,6 +1,6 @@
-# PS2 Pro Logic II Surround Test v1.0
+# PS2 Surround Sound Test v1.0
 
-**Download:** [ps2-pro-logic-ii-surround-test.zip](ps2-pro-logic-ii-surround-test.zip)
+**Download:** [ps2-surround-sound-test-v1.0.zip](ps2-surround-sound-test-v1.0.zip)
 
 Pro Logic II, DTS and Dolby Digital surround test for the PlayStation 2, built with the open-source PS2 SDK.
 

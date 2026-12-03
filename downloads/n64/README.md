@@ -1,6 +1,6 @@
-# N64 Dolby Surround Test v1.5
+# N64 Dolby Surround Test v1.0
 
-**Download:** [n64-dolby-surround-test-v1.5.zip](n64-dolby-surround-test-v1.5.zip)
+**Download:** [n64-dolby-surround-test-v1.0.zip](n64-dolby-surround-test-v1.0.zip)
 
 Dolby Surround test ROM for the Nintendo 64, built with libdragon.
 
