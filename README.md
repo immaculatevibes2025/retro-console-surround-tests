@@ -6,14 +6,14 @@ Homebrew test programs that play sounds encoded the way games of each console di
 
 **Page:** https://immaculatevibes2025.github.io/retro-console-surround-tests/
 
-Each console's test is its own release (`snes-v1.3`, `n64-v1.5`, `ps1-v1.1`, `ps2-v1.0`), so each can be updated and downloaded on its own.
+Each console's test has its own download folder (`downloads/snes`, `downloads/n64`, `downloads/ps1`, `downloads/ps2`) with its zip and notes, so each can be updated and downloaded on its own.
 
 | Console | Test | Download | Runs on |
 |---|---|---|---|
-| SNES | Dolby Surround Test v1.3 | [snes-dolby-surround-test-v1.3.zip](https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/snes-v1.3/snes-dolby-surround-test-v1.3.zip) | Snes9x, bsnes, flash cart |
-| N64 | Dolby Surround Test v1.5 | [n64-dolby-surround-test-v1.5.zip](https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/n64-v1.5/n64-dolby-surround-test-v1.5.zip) | ParaLLEl N64, Mupen64Plus-Next, ares, flash cart |
-| PS1 | Dolby Surround Test v1.1 | [ps1-dolby-surround-test-v1.1.zip](https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/ps1-v1.1/ps1-dolby-surround-test-v1.1.zip) | Beetle PSX, SwanStation, DuckStation (US BIOS) |
-| PS2 | Pro Logic II Surround Test | [ps2-pro-logic-ii-surround-test.zip](https://github.com/immaculatevibes2025/retro-console-surround-tests/releases/download/ps2-v1.0/ps2-pro-logic-ii-surround-test.zip) | PCSX2, real PS2 via uLaunchELF |
+| SNES | Dolby Surround Test v1.3 | [snes-dolby-surround-test-v1.3.zip](downloads/snes/snes-dolby-surround-test-v1.3.zip) | Snes9x, bsnes, flash cart |
+| N64 | Dolby Surround Test v1.5 | [n64-dolby-surround-test-v1.5.zip](downloads/n64/n64-dolby-surround-test-v1.5.zip) | ParaLLEl N64, Mupen64Plus-Next, ares, flash cart |
+| PS1 | Dolby Surround Test v1.1 | [ps1-dolby-surround-test-v1.1.zip](downloads/ps1/ps1-dolby-surround-test-v1.1.zip) | Beetle PSX, SwanStation, DuckStation (US BIOS) |
+| PS2 | Pro Logic II Surround Test | [ps2-pro-logic-ii-surround-test.zip](downloads/ps2/ps2-pro-logic-ii-surround-test.zip) | PCSX2, real PS2 via uLaunchELF |
 
 ## How the matrix works
 
